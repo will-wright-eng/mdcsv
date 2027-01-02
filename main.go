@@ -138,7 +138,7 @@ func (MarkdownFormatter) Format(table *Table) (string, error) {
 
 	sb.WriteString("|")
 	for i, header := range table.Headers {
-		sb.WriteString(fmt.Sprintf(" %-*s |", colWidths[i], header))
+		fmt.Fprintf(&sb, " %-*s |", colWidths[i], header)
 	}
 	sb.WriteString("\n|")
 
@@ -151,7 +151,7 @@ func (MarkdownFormatter) Format(table *Table) (string, error) {
 	for _, row := range table.Rows {
 		sb.WriteString("|")
 		for i, cell := range row {
-			sb.WriteString(fmt.Sprintf(" %-*s |", colWidths[i], cell))
+			fmt.Fprintf(&sb, " %-*s |", colWidths[i], cell)
 		}
 		sb.WriteString("\n")
 	}
